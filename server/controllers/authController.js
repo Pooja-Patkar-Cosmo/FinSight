@@ -9,7 +9,7 @@ export const registerUser = async (req, res) => {
         //1. Validate input ----------------------------------------------
         if(!name || !email || !password){
             return res.status(400).json({
-                message: " All fields are required"
+                message: "All fields are required"
             });
         }
 
@@ -103,8 +103,8 @@ export const loginUser = async (req, res) => {
 
         // 4. Compare entered password with stored hash -------------------------------
         const isPasswordValid = await bcrypt.compare(
-            password, 
-            user.password_hash
+            password, // Password entered by the user.
+            user.password_hash // Hashed password stored in MySQL.
         );
 
         if (!isPasswordValid){

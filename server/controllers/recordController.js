@@ -235,7 +235,7 @@ export const updateRecord = async (req, res) => {
             });
         }
 
-        // 5. VAlidae input
+        // 5. Validate input
         if (!category_id || !amount || !description || !date) {
             return res.status(400).json({
                 message: "All fields are required"

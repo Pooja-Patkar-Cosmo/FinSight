@@ -6,14 +6,14 @@ export const submitContactMessage = async (req, res) => {
         // 1. Get data from request body
         const {name, email, subject, message} = req.body;
 
-        // 2. Validae required fields
+        // 2. Validate required fields
         if (!name || !email || !subject || !message) {
             return res.status(400).json({
                 message: "All fields are required"
             });
         }
 
-        // 3. Validate dta types 
+        // 3. Validate data types 
         if (typeof name !== "string" ||
             typeof email != "string" ||
             typeof subject != "string" |
@@ -33,7 +33,7 @@ export const submitContactMessage = async (req, res) => {
         // 5. Validate empty values
         if (!cleanName || !cleanSubject || !cleanMessage) {
             return res.status(400).json({
-                message: "Fields cannot conatin only spaces"
+                message: "Fields cannot contain only spaces"
             });
         }
 
