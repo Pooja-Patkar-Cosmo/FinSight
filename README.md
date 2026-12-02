@@ -1,67 +1,409 @@
-# FinSight — Day 03 Implementation
+::: {align="center"}
+# FinSight
 
-FinSight uses React + Vite on the frontend and Node.js + Express + MySQL on the backend.
+### Business Financial Intelligence Dashboard
 
-## Day 03 implementation status
+A full-stack financial management dashboard for small businesses and
+independent entrepreneurs.
 
-| Module | Status |
-|---|---|
-| 1. Frontend structure, reusable components, React Router | Implemented |
-| 2. Login, registration, API calls, JWT persistence, logout | Implemented |
-| 3. Protected routes and role-based Admin/User routing | Implemented |
-| 4. User dashboard connected to summary, monthly summary and recent transaction APIs | Implemented |
-| 5. Financial record create, read, edit, delete; categories loaded from API | Implemented |
-| 6. Contact Us form connected to contact API | Implemented |
-| 7. Admin overview, user listing/details, activate/deactivate, messages and read/new status | Implemented |
-| 8. Home, About, navigation and public pages | Implemented |
+[![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Build-Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/API-Express-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+:::
 
-The supplied UI reference images and `bg01.png` / `bg02.png` are in `client/public/assets/`. Existing backend source files have been retained.
+------------------------------------------------------------------------
 
-## Run the project
+## Overview
 
-### 1. Start MySQL
-Start your local MySQL server and ensure the existing `finsight_db` database and tables are present.
+**FinSight** is a Business Financial Intelligence Dashboard designed to
+help small businesses and independent entrepreneurs manage their
+financial records in one centralized application.
 
-### 2. Configure the backend
-Create `server/.env` using `server/.env.example` as a template. Enter your own MySQL credentials and a JWT secret. Do not commit `.env`.
+Users can record and organize income and expenses, monitor financial
+performance through dashboard summaries, review monthly trends, and
+generate print-friendly financial reports. The application also includes
+authentication and role-based access for Admin and User accounts.
 
-### 3. Run the backend
-```bash
+Instead of maintaining separate spreadsheets or notebooks, FinSight
+brings everyday financial record management and business-level financial
+insights into one place.
+
+## Key Features
+
+-   **Authentication and authorization:** User registration and login
+    with JWT-based authentication and role-based access.
+-   **Role management:** Separate User and Admin capabilities.
+-   **Financial dashboard:** Summary of total income, total expenses,
+    net profit, balance, and profit margin.
+-   **Transaction management:** Create, view, edit, and delete income
+    and expense records.
+-   **Categories:** Organize transactions using income and expense
+    categories.
+-   **Search and filtering:** Find transactions using available
+    transaction filters.
+-   **Reports and analytics:** Review monthly financial trends and
+    generate print-friendly reports.
+-   **Admin dashboard:** View and manage user accounts and review
+    contact messages.
+-   **Contact Us:** Allow visitors to submit messages through the
+    application.
+
+## User Roles
+
+  -----------------------------------------------------------------------
+  Role                                Capabilities
+  ----------------------------------- -----------------------------------
+  **User**                            Register and log in, view a
+                                      personal dashboard, manage their
+                                      own financial records, and view
+                                      reports.
+
+  **Admin**                           Access administrative
+                                      functionality, view and manage user
+                                      accounts, review contact messages,
+                                      and use the financial features.
+  -----------------------------------------------------------------------
+
+New public registrations receive the **User** role by default. Admin
+access must be assigned through a controlled setup process; users should
+not be able to grant themselves Admin privileges.
+
+## Technology Stack
+
+  Layer             Technologies
+  ----------------- ----------------------------------------
+  Frontend          React, Vite, JavaScript, Vanilla CSS
+  UI and charts     React Icons, Chart.js, react-chartjs-2
+  HTTP requests     Axios
+  Backend           Node.js, Express.js
+  Database          MySQL
+  Database driver   mysql2
+  Authentication    JSON Web Tokens (JWT), bcryptjs
+  Configuration     dotenv
+  API testing       Postman
+
+## Project Structure
+
+``` text
+FinSight/
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── assets/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       ├── services/
+│       ├── utils/
+│       ├── App.jsx
+│       ├── main.jsx
+│       └── index.css
+│
+├── server/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── .env                 # Create locally; do not commit
+│   ├── package.json
+│   └── server.js
+│
+├── Documentation/
+├── postman/
+├── .gitignore
+└── README.md
+```
+
+## Getting Started
+
+Follow these instructions to download and run FinSight on your local
+machine.
+
+### 1. Prerequisites
+
+Install the following before starting:
+
+-   **Git** --- to clone the repository.
+-   **Node.js and npm** --- use a Node.js version supported by the Vite
+    version in `client/package.json`.
+-   **MySQL Server** --- for the application database.
+-   **MySQL Workbench** (recommended) --- to create and manage the
+    database.
+-   A code editor such as **Visual Studio Code**.
+
+Verify that Node.js and npm are installed:
+
+``` bash
+node --version
+npm --version
+```
+
+Verify Git:
+
+``` bash
+git --version
+```
+
+### 2. Download the Project
+
+Clone the repository:
+
+``` bash
+git clone https://github.com/Pooja-Patkar-Cosmo/FinSight.git
+```
+
+Move into the project directory:
+
+``` bash
+cd FinSight
+```
+
+You can also download the ZIP file from the GitHub repository using
+**Code → Download ZIP**, then extract it.
+
+### 3. Configure the MySQL Database
+
+1.  Start your MySQL server.
+2.  Open MySQL Workbench or a MySQL command-line client.
+3.  Create the database:
+
+``` sql
+CREATE DATABASE finsight_db;
+```
+
+4.  Select the database:
+
+``` sql
+USE finsight_db;
+```
+
+5.  Initialize the required tables and any seed data before starting the
+    backend.
+
+**Database schema note:** The backend code uses the tables `users`,
+`categories`, `financial_records`, and `contact_messages`. A database
+schema/SQL dump is not currently documented in this repository's setup
+materials. The project maintainer should provide or add the matching
+schema and seed SQL file so a new developer can initialize the database
+reliably. Do not assume that creating the database alone creates the
+required tables.
+
+### 4. Configure Backend Environment Variables
+
+Open a terminal at the project root and move into the server directory:
+
+``` bash
 cd server
-npm install
-npm run dev
 ```
-The API runs at `http://localhost:5000`.
 
-### 4. Run the frontend in a second terminal
-```bash
+Install backend dependencies:
+
+``` bash
+npm install
+```
+
+Create a file named **`.env`** inside the `server` directory:
+
+``` env
+# Server configuration
+PORT=5000
+
+# MySQL database configuration
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=finsight_db
+
+# JWT configuration
+JWT_SECRET=replace_with_a_long_random_secret
+JWT_EXPIRES_IN=1d
+```
+
+Replace `your_mysql_password` with your local MySQL password. Replace
+the JWT secret with a long, random, private value.
+
+> **Important:** Keep `.env` private. Never commit database passwords,
+> JWT secrets, or other credentials to GitHub. The `.env` file should
+> remain ignored by Git.
+
+### 5. Configure Frontend Environment Variables
+
+Open a **second terminal** at the project root:
+
+``` bash
 cd client
+```
+
+Install frontend dependencies:
+
+``` bash
 npm install
+```
+
+Create a file named **`.env`** inside the `client` directory:
+
+``` env
+VITE_API_URL=http://localhost:5000/api
+```
+
+The frontend uses this variable as the base URL for Axios API requests.
+If the backend runs on a different host or port, update this value
+accordingly.
+
+### 6. Run the Backend
+
+In the terminal opened inside the `server` directory, run:
+
+``` bash
 npm run dev
 ```
-Open the local URL printed by Vite (normally `http://localhost:5173`).
 
-The frontend API base URL is set in `client/.env` to `http://localhost:5000`.
+The backend uses Nodemon for development. The default port is `5000`.
 
-## Notes
-- Admin pages require a user account whose database `role` is `admin`.
-- Registration creates a normal `user` account.
-- The frontend sends the JWT as `Authorization: Bearer <token>` for protected APIs.
-- No backend controller, route, database schema or existing API behavior was intentionally changed for this Day 03 frontend implementation.
+When the database connection succeeds, the terminal should display
+messages similar to:
 
-## Day 03 final additions
+``` text
+MySQL Database Connected Successfully!
+Server running on port 5000
+```
 
-- Added `client/src/components/SummaryCard.jsx` as a reusable dashboard summary card and updated the Dashboard to use it.
-- The Transactions page retrieves the authenticated user's records from `GET /api/records`; the backend query filters by the authenticated JWT user's ID and joins category details. This displays live MySQL records when the server and database are running.
+You can check the API health route by opening:
 
-## Day 03 database verification
+``` text
+http://localhost:5000/
+```
 
-After configuring `server/.env` and starting MySQL + the backend:
-1. Register or log in with a user account.
-2. Create a financial record from **Add Transaction**.
-3. Open **Transactions** and confirm the new record appears.
-4. Refresh the page and confirm it is still present (database persistence).
-5. Edit and delete the record, then confirm the list reflects each change.
-6. Open **Dashboard** and confirm its summary and recent transactions reflect the database.
+Expected response:
 
-The source code is connected to the database APIs; successful live verification depends on the local MySQL database and credentials supplied by the developer.
+``` text
+FinSight API is running!
+```
+
+For a normal start without Nodemon, use:
+
+``` bash
+npm start
+```
+
+### 7. Run the Frontend
+
+In the second terminal, opened inside the `client` directory, run:
+
+``` bash
+npm run dev
+```
+
+Vite will display the local development URL in the terminal, usually:
+
+``` text
+http://localhost:5173/
+```
+
+Open the displayed URL in your browser.
+
+### 8. Run Both Applications Together
+
+Keep both terminals running:
+
+  Terminal   Directory           Command
+  ---------- ------------------- ---------------
+  Backend    `FinSight/server`   `npm run dev`
+  Frontend   `FinSight/client`   `npm run dev`
+
+The frontend communicates with the backend through the API URL
+configured in `client/.env`.
+
+## Available Scripts
+
+### Frontend (`client/`)
+
+  Command             Description
+  ------------------- ---------------------------------------------
+  `npm run dev`       Start the Vite development server.
+  `npm run build`     Create a production build in `client/dist`.
+  `npm run preview`   Preview the production build locally.
+  `npm run lint`      Run ESLint checks.
+
+### Backend (`server/`)
+
+  Command         Description
+  --------------- ---------------------------------
+  `npm run dev`   Start the backend with Nodemon.
+  `npm start`     Start the backend with Node.js.
+
+## Application Workflow
+
+1.  Open the FinSight home page.
+2.  Register a new account or log in with existing credentials.
+3.  Access the dashboard to review financial summaries.
+4.  Add income or expense records with the relevant category, amount,
+    date, and description.
+5.  View, edit, delete, and filter transactions.
+6.  Review monthly financial charts and reports.
+7.  Print a report for the required period.
+8.  Admin users can access administrative features for user accounts and
+    contact messages.
+
+## Security Notes
+
+-   Passwords are hashed before storage; plain-text passwords should
+    never be stored.
+-   Protected API routes use JWT authentication.
+-   Administrative operations require role-based authorization.
+-   Financial records are associated with the authenticated user.
+-   Database credentials and JWT secrets are configured through
+    environment variables.
+-   Do not publish `.env` files, passwords, tokens, or production
+    credentials.
+
+## Troubleshooting
+
+  -----------------------------------------------------------------------
+  Issue                               What to check
+  ----------------------------------- -----------------------------------
+  `npm` is not recognized             Install Node.js and reopen the
+                                      terminal.
+
+  Backend cannot connect to MySQL     Confirm MySQL is running and verify
+                                      `DB_HOST`, `DB_PORT`, `DB_USER`,
+                                      `DB_PASSWORD`, and `DB_NAME` in
+                                      `server/.env`.
+
+  Database/table errors               Confirm the database and all
+                                      required tables have been
+                                      initialized using the project's
+                                      matching SQL schema.
+
+  Frontend cannot reach the API       Confirm the backend is running and
+                                      `VITE_API_URL` in `client/.env` is
+                                      `http://localhost:5000/api` for the
+                                      default local setup.
+
+  Port is already in use              Stop the other process using the
+                                      port or configure an available port
+                                      and update the frontend API URL if
+                                      necessary.
+
+  Dependencies are missing            Run `npm install` inside the
+                                      relevant `client` or `server`
+                                      directory.
+  -----------------------------------------------------------------------
+
+## Project Information
+
+-   **Project:** FinSight -- Business Financial Intelligence Dashboard
+-   **Project category:** Web Programming Technologies (WPT)
+-   **Team:** Team 6
+-   **Repository:**
+    [Pooja-Patkar-Cosmo/FinSight](https://github.com/Pooja-Patkar-Cosmo/FinSight)
+
+------------------------------------------------------------------------
+
+::: {align="center"}
+**FinSight --- Bringing business finances into focus.**
+:::
