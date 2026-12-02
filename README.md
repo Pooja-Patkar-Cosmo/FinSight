@@ -1,4 +1,3 @@
-::: {align="center"}
 # FinSight
 
 ### Business Financial Intelligence Dashboard
@@ -29,6 +28,13 @@ authentication and role-based access for Admin and User accounts.
 Instead of maintaining separate spreadsheets or notebooks, FinSight
 brings everyday financial record management and business-level financial
 insights into one place.
+
+<img width="1895" height="865" alt="image" src="https://github.com/user-attachments/assets/4b30c2d7-d11b-4eed-a31b-1bcc3749644c" />
+
+<img width="1887" height="862" alt="image" src="https://github.com/user-attachments/assets/b3b692b4-4579-44ce-9dbf-81a53b746cf3" />
+
+<img width="1897" height="862" alt="image" src="https://github.com/user-attachments/assets/674f22d3-7e9a-4bdc-bbed-0f91dbb6c861" />
+
 
 ## Key Features
 
