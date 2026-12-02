@@ -409,7 +409,3 @@ configured in `client/.env`.
     [Pooja-Patkar-Cosmo/FinSight](https://github.com/Pooja-Patkar-Cosmo/FinSight)
 
 ------------------------------------------------------------------------
-
-::: {align="center"}
-**FinSight --- Bringing business finances into focus.**
-:::
